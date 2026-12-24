@@ -2,15 +2,22 @@ version: v1.0
 name: Cacheman Tests
 agent:
   machine:
-    type: e1-standard-2
-    os_image: ubuntu2004
+    type: e2-standard-2
+    os_image: ubuntu2204
 
 blocks:
   - name: "Tests"
     task:
       jobs:
-      - name: Tests
-        commands:
-          - checkout
-          - make setup
-          - make test
+        - name: Tests
+          matrix:
+            - env_var: ELIXIR_IMAGE
+              values:
+                - elixir:1.14.5-otp-25
+                - elixir:1.15.8-otp-26
+                - elixir:1.20.5-otp-28
+                - elixir:1.20.5-otp-29
+          commands:
+            - checkout
+            - make setup
+            - make test

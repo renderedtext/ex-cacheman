@@ -1,10 +1,10 @@
-version: '3.6'
-
 services:
   app:
     build:
       context: .
       dockerfile: Dockerfile.dev
+      args:
+        ELIXIR_IMAGE: ${ELIXIR_IMAGE:-elixir:1.20.5-otp-28}
 
     tty: true
     volumes:
