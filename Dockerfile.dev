@@ -1,9 +1,10 @@
-FROM elixir:1.11
+ARG ELIXIR_IMAGE
+FROM ${ELIXIR_IMAGE}
 
 #
 # Set up Elixir and Node environment
 #
 
-RUN mix local.hex --force && mix local.rebar --force && apt-get update
+RUN mix local.hex --force && mix local.rebar --force
 
 WORKDIR /app
